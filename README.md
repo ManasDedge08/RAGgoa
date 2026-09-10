@@ -12,7 +12,8 @@ speak, and is never folded into that number.
 Built on [`ai4bharat/MSMARCO-XI`](https://huggingface.co/datasets/ai4bharat/MSMARCO-XI),
 with Sarvam AI for speech in, speech out, and generation.
 
-* **Live demo:** [peoples-hhgoa.me](https://peoples-hhgoa.me)
+* **Live demo:** retired — the hackathon domain has lapsed. The numbers below
+  were measured on that deployment; the code here reproduces them.
 * **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md)
 * **Latency report:** [reports/latency_report.md](reports/latency_report.md)
 * **Encoder A/B:** [reports/encoder_ab.md](reports/encoder_ab.md)
