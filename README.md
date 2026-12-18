@@ -1,22 +1,12 @@
-# Peoples — voice RAG over MS MARCO-XI
+# Peoples — voice Q&A in 11 languages
 
-Ask a question out loud in **any of eleven Indian languages** — English, Hindi,
-Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi or Odia.
-An extractive answer comes back inside a 200 ms budget and is shown against it
-— 99 ms median on the deployed instance, of which retrieval is about 19 ms, the
-relevance gate most of the rest, and pulling the span out of the passage costs
-under a hundredth of a millisecond. A synthesised spoken answer follows a
-moment later, checked against the retrieved passages before it is allowed to
-speak, and is never folded into that number.
+Ask a question aloud. The app shows a sentence from the best matching passage while it generates a spoken answer. It checks the generated answer against the retrieved passages before reading it back.
 
-Built on [`ai4bharat/MSMARCO-XI`](https://huggingface.co/datasets/ai4bharat/MSMARCO-XI),
-with Sarvam AI for speech in, speech out, and generation.
+[Architecture](ARCHITECTURE.md) · [Latency report](reports/latency_report.md) · [Encoder comparison](reports/encoder_ab.md) · [Run locally](#running-it-locally)
 
-* **Live demo:** retired — the hackathon domain has lapsed. The numbers below
-  were measured on that deployment; the code here reproduces them.
-* **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md)
-* **Latency report:** [reports/latency_report.md](reports/latency_report.md)
-* **Encoder A/B:** [reports/encoder_ab.md](reports/encoder_ab.md)
+**What we measured.** On 300 queries across four languages, the local text pipeline took **11.64 ms at the median** to retrieve a passage and extract an answer. The hackathon deployment recorded a 99 ms median for the same stage. Both figures exclude speech recognition, LLM generation and speech synthesis. See [one full Hindi voice turn](#the-voice-path-end-to-end) for the timing a user experienced.
+
+The system uses [MS MARCO-XI](https://huggingface.co/datasets/ai4bharat/MSMARCO-XI) for retrieval and Sarvam AI for speech and generation. It supports English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi and Odia. The hosted demo has been retired.
 
 ---
 
